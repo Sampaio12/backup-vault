@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "backup-vault"
+version = "1.0.0"
+description = "Incremental, content-addressable local backups with verified restore — pure Python, zero dependencies"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Marcelo Sampaio" }]
+requires-python = ">=3.10"
+keywords = ["backup", "incremental", "content-addressable", "sha256", "cli", "restore"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Topic :: System :: Archiving :: Backup",
+]
+
+[project.scripts]
+backup-vault = "backup_vault.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["backup_vault*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
